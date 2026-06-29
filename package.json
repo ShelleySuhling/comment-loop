@@ -1,0 +1,43 @@
+{
+  "name": "comment-loop",
+  "version": "0.1.0",
+  "description": "Pin plain-language comments onto live DOM elements, then run a Claude skill that edits the source they point at.",
+  "type": "module",
+  "license": "MIT",
+  "files": ["dist", "skill"],
+  "bin": {
+    "comment-loop": "dist/init.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./plugin": {
+      "types": "./dist/plugin.d.ts",
+      "import": "./dist/plugin.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "vite": ">=4"
+  },
+  "peerDependenciesMeta": {
+    "vite": { "optional": true }
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "jsdom": "^24",
+    "react": "^18",
+    "tsup": "^8",
+    "typescript": "^5",
+    "vite": "^5",
+    "vitest": "^2"
+  }
+}
