@@ -8,10 +8,23 @@ Vite + React (18) for v1.
 
 ## Install
 
+> Not published to npm yet — install from a local tarball.
+
+In the comment-loop folder, build and pack it:
+
 ```bash
-npm install -D comment-loop
+npm run build
+npm pack          # produces comment-loop-0.1.0.tgz
+```
+
+Then in the project you want to use it in:
+
+```bash
+npm install -D /absolute/path/to/comment-loop/comment-loop-0.1.0.tgz
 npx comment-loop init
 ```
+
+Once it's on npm this becomes `npm install -D comment-loop`.
 
 `init` creates `.comments/comments.json`, installs the `address-comments` skill into
 `.claude/skills/`, and adds `commentLoop()` to your `vite.config`.
